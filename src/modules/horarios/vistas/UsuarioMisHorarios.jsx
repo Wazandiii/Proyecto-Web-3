@@ -1,5 +1,3 @@
-// Vista principal del empleado: su calendario, sus horas, sus horarios y la forma de pedir nuevos.
-// Puede arrastrar en el calendario o usar el formulario, y ve las franjas libres.
 import { useState } from 'react';
 import CalendarioHorario from '../CalendarioHorario';
 import PanelBloque from '../PanelBloque';
@@ -8,8 +6,8 @@ import PanelLibres from '../PanelLibres';
 import HorasSemana from '../../../components/common/HorasSemana';
 
 export default function UsuarioMisHorarios({ yo, acciones }) {
-  const [seleccionId, setSeleccionId] = useState(null); // horario seleccionado en el calendario
-  const [elegido, setElegido] = useState(null);          // franja libre que se eligió en la lista
+  const [seleccionId, setSeleccionId] = useState(null);
+  const [elegido, setElegido] = useState(null);
   const mios = yo.horarios;
   const seleccionado = mios.find((b) => b.id === seleccionId);
 
@@ -17,7 +15,6 @@ export default function UsuarioMisHorarios({ yo, acciones }) {
     <div className="row g-4">
       <div className="col-xl-8">
         <section className="panel panel-calendar">
-          {/* El empleado puede crear (arrastrar) y ver sus propios bloques. No los puede mover. */}
           <CalendarioHorario
             usuarios={[yo]}
             libres={acciones.libres}
@@ -42,10 +39,9 @@ export default function UsuarioMisHorarios({ yo, acciones }) {
             onCerrar={() => setSeleccionId(null)}
           />
         )}
-        {/* Al elegir una franja libre, se copia en el formulario de abajo (usando n para forzar su actualización). */}
         <PanelLibres libres={acciones.libres} onElegir={(l) => setElegido({ ...l, n: Date.now() })} />
         <PanelAgregar
-          key={elegido?.n ?? 0}   // al cambiar, el formulario se vuelve a crear con el valor nuevo
+          key={elegido?.n ?? 0}
           inicial={elegido}
           titulo="Postular a un horario"
           textoBoton="Solicitar horario"
@@ -55,4 +51,3 @@ export default function UsuarioMisHorarios({ yo, acciones }) {
     </div>
   );
 }
-

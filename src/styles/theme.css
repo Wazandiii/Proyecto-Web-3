@@ -1,8 +1,3 @@
-/* ==========================================================================
-   Estilos de Garden Wall. Colores café y verde, tipografías Figtree (texto)
-   y Fraunces (títulos). Las variables --nombre se definen en :root y se reutilizan.
-   ========================================================================== */
-
 :root {
   --espresso: #397861;
   --roast: #0a7031;
@@ -22,7 +17,6 @@
   --bs-focus-ring-color: rgba(122, 86, 64, 0.3);
 }
 
-/* Fondo general y tipografía de títulos */
 body { background: #fff; }
 h1, h2, h3, .brand-name { font-family: 'Fraunces', Georgia, serif; font-weight: 500; }
 
@@ -51,7 +45,6 @@ h1, h2, h3, .brand-name { font-family: 'Fraunces', Georgia, serif; font-weight: 
   width: 250px; flex-shrink: 0; background: var(--espresso); color: #fff;
   padding: 2.25rem 1.25rem; position: sticky; top: 0; height: 100vh;
 }
-/* Logo y marca del menú lateral (esta definición se sobrescribe más abajo, en la sección del logo) */
 .brand { display: flex; flex-direction: column; margin: 0 .5rem 2.5rem; }
 .brand-name { font-size: 1.6rem; line-height: 1.1; }
 .brand-sub { color: var(--latte); font-size: .85rem; margin-top: .25rem; }
@@ -96,7 +89,6 @@ h1, h2, h3, .brand-name { font-family: 'Fraunces', Georgia, serif; font-weight: 
 .swatch { width: 32px; height: 32px; border-radius: 50%; border: 3px solid #fff; box-shadow: 0 0 0 1px var(--line); cursor: pointer; }
 .swatch.is-active { box-shadow: 0 0 0 2px var(--espresso); }
 
-/* Lista de participantes (pantalla de Participantes) */
 .lista-participantes { list-style: none; margin: 0; padding: 0; }
 .participante { display: flex; align-items: center; gap: 1rem; padding: .9rem 0; border-top: 1px solid var(--line); }
 .participante:first-child { border-top: 0; }
@@ -106,7 +98,6 @@ h1, h2, h3, .brand-name { font-family: 'Fraunces', Georgia, serif; font-weight: 
 .btn-icon { color: var(--mocha); border: 0; }
 .btn-icon:hover { color: #b5543c; background: var(--foam); }
 
-/* Zona para arrastrar o elegir un archivo (importar PDF) */
 .dropzone {
   display: flex; flex-direction: column; align-items: center; gap: .35rem; text-align: center;
   padding: 2rem 1rem; border: 1.5px dashed var(--latte); border-radius: 10px; background: var(--foam); cursor: pointer;
@@ -114,11 +105,9 @@ h1, h2, h3, .brand-name { font-family: 'Fraunces', Georgia, serif; font-weight: 
 .dropzone i { font-size: 2rem; color: var(--mocha); }
 .dropzone:hover { border-color: var(--mocha); }
 
-/* Mensaje cuando una lista o sección está vacía */
 .estado-vacio { padding: 4rem 1rem; border: 1px dashed var(--line); border-radius: 10px; }
 .estado-vacio > i { font-size: 2.5rem; color: var(--latte); }
 
-/* Resultados: días y coincidencias */
 .dia-bloque { padding: .9rem 0; border-top: 1px solid var(--line); }
 .dia-bloque:first-child { border-top: 0; padding-top: 0; }
 .dia-nombre { font-size: 1rem; margin-bottom: .5rem; }
@@ -194,7 +183,6 @@ h1, h2, h3, .brand-name { font-family: 'Fraunces', Georgia, serif; font-weight: 
 .estado-libre { background: #fff; color: var(--mocha); border: 1px solid var(--line); }
 
 .fc .fc-event { --c: var(--mocha); }
-/* Bloques dentro del calendario: forma y estilos según el estado */
 .bloque-in { display: flex; flex-direction: column; line-height: 1.25; font-size: .75rem; padding: 1px 3px; overflow: hidden; }
 .bloque-in span { opacity: .9; }
 .fc .fc-event.bloque-esperando {
@@ -206,7 +194,6 @@ h1, h2, h3, .brand-name { font-family: 'Fraunces', Georgia, serif; font-weight: 
 .fc .fc-event.bloque-sel { box-shadow: 0 0 0 2px var(--espresso); z-index: 6; }
 
 .cambio-nota { display: flex; align-items: center; gap: .4rem; color: var(--mocha); font-size: .8rem; }
-/* Avisos del administrador y lista de horarios */
 .avisos-admin {
   display: flex; gap: .9rem; padding: 1rem 1.25rem; margin-bottom: 1.5rem;
   background: var(--foam); border-left: 4px solid var(--latte); border-radius: 6px;
@@ -218,7 +205,6 @@ h1, h2, h3, .brand-name { font-family: 'Fraunces', Georgia, serif; font-weight: 
 .lista-bloques > li { padding: .5rem 0; border-top: 1px solid var(--line); }
 .lista-bloques > li:first-child { border-top: 0; }
 .lista-bloques .cambio-nota { margin: .25rem 0 0 .5rem; }
-/* Filas de horarios (solicitudes y confirmados) */
 .fila-bloque {
   display: flex; justify-content: space-between; align-items: center; gap: .75rem; width: 100%;
   background: transparent; border: 0; padding: .25rem .5rem; border-radius: 6px; text-align: left;
@@ -255,7 +241,6 @@ h1, h2, h3, .brand-name { font-family: 'Fraunces', Georgia, serif; font-weight: 
 .selector-acciones { display: flex; align-items: center; gap: 1rem; margin-top: .6rem; }
 .selector-acciones .btn-link { color: var(--mocha); }
 
-/* Resumen de personas y tabla de solicitudes */
 .resumen-fila { display: flex; justify-content: space-between; align-items: center; gap: 1rem; }
 .resumen-datos { display: flex; flex-direction: column; align-items: flex-end; color: var(--mocha); }
 
@@ -271,7 +256,6 @@ h1, h2, h3, .brand-name { font-family: 'Fraunces', Georgia, serif; font-weight: 
 .fila-link:focus-visible { outline: 2px solid var(--mocha); outline-offset: 2px; }
 
 /* ===== Franjas libres ===== */
-/* Franjas libres: fondo suave en el calendario y lista de postulación */
 .sw-libre { background: rgba(200, 162, 124, .35); border: 1px solid var(--latte); }
 .fc .fc-bg-event.franja-libre {
   --fc-bg-event-opacity: 1;
@@ -282,7 +266,6 @@ h1, h2, h3, .brand-name { font-family: 'Fraunces', Georgia, serif; font-weight: 
 .lista-scroll { max-height: 340px; overflow-y: auto; padding-right: .25rem; }
 .libre-fila { display: flex; justify-content: space-between; align-items: center; gap: .75rem; padding: .3rem 0; }
 
-/* Advertencia de horario no disponible */
 /* Advertencia de horario no disponible */
 .advertencia-icono { font-size: 2.5rem; color: #B5543C; }
 
@@ -295,7 +278,6 @@ h1, h2, h3, .brand-name { font-family: 'Fraunces', Georgia, serif; font-weight: 
 .panel .datos-usuario { grid-template-columns: 1fr; }
 
 /* Horas semanales */
-/* Barra de horas semanales (dorada = bajo el mínimo, verde = ok, roja = máximo) */
 .horas-barra { position: relative; height: 12px; background: #eadfd4; border-radius: 999px; overflow: visible; }
 .horas-relleno { height: 100%; border-radius: 999px; transition: width .25s ease; }
 .horas-relleno.bajo { background: #C98A2B; }
@@ -306,7 +288,6 @@ h1, h2, h3, .brand-name { font-family: 'Fraunces', Georgia, serif; font-weight: 
 
 /* Selector de color */
 .subtitulo-panel { font-size: .8rem; text-transform: uppercase; letter-spacing: .04em; color: #7a6a5d; font-weight: 500; margin: 1rem 0 .5rem; }
-/* Selector de color: sobrescribe los estilos de .swatch definidos arriba */
 .swatch { position: relative; width: 28px; height: 28px; padding: 0; border-radius: 50%; border: 2px solid #fff; box-shadow: 0 0 0 1px #cdbfb2; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; }
 .swatch.is-active { box-shadow: 0 0 0 2px var(--espresso); }
 .swatch:focus-visible, .swatch-custom:focus-within { outline: 2px solid var(--espresso); outline-offset: 2px; }
@@ -315,7 +296,6 @@ h1, h2, h3, .brand-name { font-family: 'Fraunces', Georgia, serif; font-weight: 
 
 /* Resultados en la misma página que los parámetros */
 .resultados-zona { margin-top: 2.5rem; scroll-margin-top: 1rem; outline: none; }
-/* Logo y marca: esta definición de .brand sobrescribe la anterior (queda centrada, con el logo arriba) */
 .brand {
   display: flex;
   flex-direction: column; /* Pone imagen y texto en fila */
@@ -323,7 +303,6 @@ h1, h2, h3, .brand-name { font-family: 'Fraunces', Georgia, serif; font-weight: 
   gap: 12px;           /* Espacio entre la imagen y el texto */
 }
 
-/* Logo del menú lateral */
 .brand-logo {
   width: 200px;         /* Ajusta el tamaño a tu gusto */
   height: 200px;
@@ -334,7 +313,6 @@ h1, h2, h3, .brand-name { font-family: 'Fraunces', Georgia, serif; font-weight: 
   display: flex;
   flex-direction: column; /* Mantiene "Garden Wall" arriba y "Gestor de horarios" abajo */
 }
-/* Logo grande de la pantalla de inicio de sesión (sobrescribe el tamaño de .brand-logo) */
 .brand-log {
   width: 700px;         /* Ajusta el tamaño a tu gusto */
   height: 700px;

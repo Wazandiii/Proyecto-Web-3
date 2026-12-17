@@ -1,9 +1,7 @@
-// Lista de franjas libres agrupadas por día. Cada una tiene un botón "Postular" para pedirla.
 import { DIAS } from '../../data/mock';
 import { aMin, textoDuracion } from '../../utils/tiempo';
 
 export default function PanelLibres({ libres, onElegir }) {
-  // Solo muestra los días que tienen al menos una franja libre.
   const dias = DIAS.filter((d) => libres.some((l) => l.dia === d.id));
 
   return (
@@ -34,4 +32,3 @@ export default function PanelLibres({ libres, onElegir }) {
     </section>
   );
 }
-

@@ -1,5 +1,3 @@
-// Pantalla de Resultados (solo administrador): calcula en qué horarios todas las personas incluidas
-// están libres y las muestra en una cuadrícula y en una lista por día.
 import { useRef, useState } from 'react';
 import PageHeader from '../../components/common/PageHeader';
 import PersonaChip from '../../components/common/PersonaChip';
@@ -13,22 +11,18 @@ import ListaResultados from './ListaResultados';
 
 export default function ResultadosPage() {
   const { participantes, bloques, parametros } = useApp();
-  const [buscado, setBuscado] = useState(false);   // si ya se pulsó "Buscar"
-  const zonaResultados = useRef(null);             // referencia a la sección de resultados (para desplazarse)
+  const [buscado, setBuscado] = useState(false);
+  const zonaResultados = useRef(null);
 
   const incluidos = participantes.filter((p) => p.incluido);
-  // Falta configuración si no hay personas incluidas, no hay días o el rango es inválido.
   const faltaConfig =
     incluidos.length === 0 || parametros.dias.length === 0 || aMin(parametros.fin) <= aMin(parametros.inicio);
-  // Los resultados se calculan en cada render con los parámetros actuales (no hace falta pulsar buscar para verlos).
   const coincidencias = faltaConfig ? [] : calcularCruce(participantes, bloques, parametros);
 
   // Solo baja la página hasta los resultados (que ya están calculados con los parámetros actuales).
   const buscar = () => {
     setBuscado(true);
-    // Si el usuario prefiere menos movimiento en pantalla, el desplazamiento es instantáneo.
     const sinMovimiento = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
-    // requestAnimationFrame espera a que React pinte la pantalla antes de desplazarse.
     requestAnimationFrame(() => {
       zonaResultados.current?.scrollIntoView({ behavior: sinMovimiento ? 'auto' : 'smooth', block: 'start' });
       zonaResultados.current?.focus({ preventScroll: true });
@@ -84,4 +78,3 @@ export default function ResultadosPage() {
     </>
   );
 }
-

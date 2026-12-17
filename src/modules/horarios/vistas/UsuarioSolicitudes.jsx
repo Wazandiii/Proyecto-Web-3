@@ -1,9 +1,7 @@
-// Vista del empleado con el estado de sus pedidos: en espera (puede cancelar), confirmados y novedades.
 import EstadoBadge from '../../../components/common/EstadoBadge';
 import { useApp } from '../../../context/AppContext';
 import { describir, ordenBloques } from '../../../utils/horarios';
 
-// Una fila de la lista. Si recibe onCancelar, muestra el botón Cancelar.
 function Fila({ bloque, onCancelar }) {
   return (
     <li>
@@ -14,7 +12,6 @@ function Fila({ bloque, onCancelar }) {
           {onCancelar && <button type="button" className="btn btn-sm btn-outline-primary" onClick={() => onCancelar(bloque.id)}>Cancelar</button>}
         </span>
       </div>
-      {/* Si el administrador cambió el horario, se explica debajo. */}
       {bloque.cambio && (
         <small className="cambio-nota">
           <i className="bi bi-pencil-fill" />
@@ -27,14 +24,11 @@ function Fila({ bloque, onCancelar }) {
 
 export default function UsuarioSolicitudes({ yo, acciones, irA }) {
   const { bloques, avisos, marcarAvisosVistos } = useApp();
-  // Solo los horarios de esta persona, separados por estado.
   const mios = ordenBloques(bloques.filter((b) => b.participanteId === yo.id));
   const enEspera = mios.filter((b) => b.estado === 'esperando');
   const confirmados = mios.filter((b) => b.estado === 'trabajando');
-  // Avisos, del más reciente al más antiguo.
   const novedades = avisos.filter((a) => a.participanteId === yo.id).sort((a, z) => z.id - a.id);
 
-  // Pide confirmación antes de cancelar una solicitud.
   const cancelar = (id) => {
     if (window.confirm('¿Cancelar esta solicitud?')) acciones.quitar(id);
   };
@@ -64,7 +58,6 @@ export default function UsuarioSolicitudes({ yo, acciones, irA }) {
         <section className="panel">
           <div className="d-flex justify-content-between align-items-center mb-2">
             <h2 className="panel-title mb-0">Novedades del administrador</h2>
-            {/* El botón aparece solo si hay avisos sin leer. */}
             {novedades.some((a) => !a.visto) && (
               <button type="button" className="btn btn-sm btn-outline-primary" onClick={() => marcarAvisosVistos(yo.id)}>Marcar vistas</button>
             )}
@@ -73,7 +66,6 @@ export default function UsuarioSolicitudes({ yo, acciones, irA }) {
             ? <p className="text-muted small mb-0">Todavía no hay novedades.</p>
             : (
               <ul className="lista-bloques">
-                {/* La clase is-nueva resalta los avisos que aún no se han visto. */}
                 {novedades.map((a) => (
                   <li key={a.id} className={`novedad ${a.visto ? '' : 'is-nueva'}`}>{a.texto}</li>
                 ))}
@@ -84,4 +76,3 @@ export default function UsuarioSolicitudes({ yo, acciones, irA }) {
     </div>
   );
 }
-

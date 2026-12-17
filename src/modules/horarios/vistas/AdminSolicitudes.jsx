@@ -1,12 +1,9 @@
-// Vista del administrador con una tabla de solicitudes: filtrar por estado y por empleado,
-// aceptar en bloque y revisar cada horario en el panel de detalle.
 import { useState } from 'react';
 import EstadoBadge from '../../../components/common/EstadoBadge';
 import { useApp } from '../../../context/AppContext';
 import { describir, ordenBloques } from '../../../utils/horarios';
 import PanelBloque from '../PanelBloque';
 
-// Filtros de estado disponibles.
 const FILTROS = [
   { id: 'esperando', texto: 'En espera' },
   { id: 'trabajando', texto: 'Aceptadas' },
@@ -16,13 +13,11 @@ const FILTROS = [
 export default function AdminSolicitudes({ acciones }) {
   const app = useApp();
   const { participantes, bloques } = app;
-  const [filtro, setFiltro] = useState('esperando');   // filtro de estado activo
-  const [empFiltro, setEmpFiltro] = useState('');      // '' = todos los empleados
+  const [filtro, setFiltro] = useState('esperando');
+  const [empFiltro, setEmpFiltro] = useState('');
   const [seleccionId, setSeleccionId] = useState(null);
 
-  // Nombre del dueño de un horario (para ordenar por nombre).
   const nombre = (b) => participantes.find((p) => p.id === b.participanteId)?.nombre ?? '';
-  // Aplica filtros de estado y empleado, y ordena por nombre.
   const filas = ordenBloques(
     bloques.filter((b) => (filtro === 'todas' || b.estado === filtro) && (empFiltro === '' || b.participanteId === Number(empFiltro)))
   ).sort((a, z) => nombre(a).localeCompare(nombre(z)));
@@ -31,9 +26,7 @@ export default function AdminSolicitudes({ acciones }) {
   const seleccionado = bloques.find((b) => b.id === seleccionId);
   const dueno = seleccionado && participantes.find((p) => p.id === seleccionado.participanteId);
 
-  // Acepta todas las solicitudes visibles: de un empleado si hay filtro, o de todos.
   const aceptarVisibles = () => app.aceptarTodos(empFiltro === '' ? null : Number(empFiltro));
-  // Pide confirmación antes de quitar un horario desde la tabla.
   const quitar = (id) => {
     if (window.confirm('¿Quitar este horario? Se avisará al usuario.')) {
       acciones.quitar(id);
@@ -72,7 +65,6 @@ export default function AdminSolicitudes({ acciones }) {
                     return (
                       <tr key={b.id} className={b.id === seleccionId ? 'is-active' : ''}>
                         <td>
-                          {/* Clic en el nombre abre el detalle del horario. */}
                           <button type="button" className="fila-link" onClick={() => setSeleccionId(b.id)}>
                             <span className="dot me-2" style={{ background: p?.color }} />{p?.nombre}
                           </button>
@@ -118,4 +110,3 @@ export default function AdminSolicitudes({ acciones }) {
     </div>
   );
 }
-

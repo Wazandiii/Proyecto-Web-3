@@ -1,4 +1,3 @@
-// Panel con dos pestañas para agregar horarios: a mano (formulario) o importando un PDF.
 import { useState } from 'react';
 import FormularioManual from './FormularioManual';
 import ImportarPdf from './ImportarPdf';
@@ -24,4 +23,3 @@ export default function PanelAgregar({ titulo, textoBoton, onAgregar, inicial })
     </section>
   );
 }
-

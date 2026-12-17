@@ -1,4 +1,3 @@
-// Pantalla de Participantes (solo administrador): lista de empleados con sus datos, color e inclusión.
 import PageHeader from '../../components/common/PageHeader';
 import EstadoVacio from '../../components/common/EstadoVacio';
 import { useApp } from '../../context/AppContext';
@@ -8,7 +7,6 @@ import TarjetaParticipante from './TarjetaParticipante';
 export default function ParticipantesPage() {
   const { participantes, bloques, eliminarParticipante, alternarParticipante, cambiarColorParticipante } = useApp();
   const { cuentaDe } = useAuth();
-  // Cuántos empleados están incluidos en la programación actual.
   const incluidos = participantes.filter((p) => p.incluido).length;
 
   return (
@@ -30,8 +28,8 @@ export default function ParticipantesPage() {
               <TarjetaParticipante
                 key={p.id}
                 participante={p}
-                cuenta={cuentaDe(p.id)}                                               // datos de contacto (solo admin los ve)
-                totalBloques={bloques.filter((x) => x.participanteId === p.id).length} // cuántos horarios tiene
+                cuenta={cuentaDe(p.id)}
+                totalBloques={bloques.filter((x) => x.participanteId === p.id).length}
                 onAlternar={alternarParticipante}
                 onEliminar={eliminarParticipante}
                 onColor={cambiarColorParticipante}
@@ -43,4 +41,3 @@ export default function ParticipantesPage() {
     </>
   );
 }
-

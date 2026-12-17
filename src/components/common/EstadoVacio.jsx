@@ -1,5 +1,3 @@
-// Mensaje para cuando una lista o sección no tiene contenido todavía.
-// `children` permite poner un botón debajo del mensaje.
 export default function EstadoVacio({ icono = 'bi-cup-hot', titulo, texto, children }) {
   return (
     <div className="estado-vacio text-center">
@@ -10,4 +8,3 @@ export default function EstadoVacio({ icono = 'bi-cup-hot', titulo, texto, child
     </div>
   );
 }
-

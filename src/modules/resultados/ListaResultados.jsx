@@ -1,9 +1,7 @@
-// Lista de coincidencias agrupadas por día, con las personas disponibles en cada franja.
 import PersonaChip from '../../components/common/PersonaChip';
 import { DIAS } from '../../data/mock';
 
 export default function ListaResultados({ coincidencias, parametros }) {
-  // Solo muestra los días elegidos, en el orden de DIAS (lunes primero).
   const dias = DIAS.filter((d) => parametros.dias.includes(d.id));
 
   return (
@@ -31,4 +29,3 @@ export default function ListaResultados({ coincidencias, parametros }) {
     </div>
   );
 }
-

@@ -1,5 +1,3 @@
-// Lista resumen de las personas seleccionadas: cuántas horas confirmadas, en espera y en total,
-// marcando en rojo a quienes están por debajo del mínimo semanal.
 import { HORAS_MIN, minutosDe } from '../../utils/horarios';
 import { textoDuracion } from '../../utils/tiempo';
 
@@ -12,7 +10,6 @@ export default function ResumenPersonas({ titulo, personas, bloques }) {
       ) : (
         <ul className="lista-bloques">
           {personas.map((p) => {
-            // Bloques de esta persona, separados por estado, y su total de minutos.
             const suyos = bloques.filter((b) => b.participanteId === p.id);
             const enEspera = suyos.filter((b) => b.estado === 'esperando').length;
             const confirmados = suyos.filter((b) => b.estado === 'trabajando');
@@ -34,4 +31,3 @@ export default function ResumenPersonas({ titulo, personas, bloques }) {
     </section>
   );
 }
-

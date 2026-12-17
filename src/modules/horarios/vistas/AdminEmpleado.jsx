@@ -1,5 +1,3 @@
-// Vista del administrador para UN empleado: calendario, datos, horas, aceptar solicitudes
-// y asignar horarios nuevos.
 import { useState } from 'react';
 import SelectorPersonas from '../../../components/common/SelectorPersonas';
 import ResumenPersonas from '../../../components/common/ResumenPersonas';
@@ -16,21 +14,19 @@ export default function AdminEmpleado({ acciones }) {
   const app = useApp();
   const { cuentaDe } = useAuth();
   const { participantes, bloques } = app;
-  const [empId, setEmpId] = useState(participantes[0].id); // empleado elegido (por defecto, el primero)
-  const [seleccionId, setSeleccionId] = useState(null);     // horario que se está viendo en detalle
+  const [empId, setEmpId] = useState(participantes[0].id);
+  const [seleccionId, setSeleccionId] = useState(null);
 
   const emp = participantes.find((p) => p.id === empId) ?? participantes[0];
   const suyos = emp.horarios;
   const enEspera = suyos.filter((b) => b.estado === 'esperando').length;
   const seleccionado = suyos.find((b) => b.id === seleccionId);
 
-  // Cuenta cuántas solicitudes en espera tiene cada persona (para los contadores de los chips).
   const contadores = {};
   bloques.filter((b) => b.estado === 'esperando').forEach((b) => { contadores[b.participanteId] = (contadores[b.participanteId] ?? 0) + 1; });
 
   return (
     <>
-      {/* Selector de un solo empleado: al elegir otro, se limpia el detalle abierto. */}
       <SelectorPersonas personas={participantes} seleccion={[emp.id]} contadores={contadores}
         onCambiar={([id]) => { setEmpId(id); setSeleccionId(null); }} etiqueta="Empleado" />
 
@@ -41,8 +37,8 @@ export default function AdminEmpleado({ acciones }) {
               usuarios={[emp]}
               seleccionId={seleccionId}
               onSeleccionar={setSeleccionId}
-              onCrear={(r) => acciones.crear(emp, r)}   // arrastrar en el calendario crea un horario
-              onMover={acciones.mover}                  // mover o estirar un bloque lo ajusta
+              onCrear={(r) => acciones.crear(emp, r)}
+              onMover={acciones.mover}
             />
             <p className="small text-muted mt-3 mb-0">Arrastra en una franja libre para asignar un horario a {emp.nombre}. Arrastra o estira un bloque para ajustarlo.</p>
           </section>
@@ -64,7 +60,6 @@ export default function AdminEmpleado({ acciones }) {
             )}
           </div>
           {seleccionado && (
-            // La `key` cambia si el horario se modifica, para que el formulario se reinicie con los datos nuevos.
             <PanelBloque
               key={`${seleccionado.id}-${seleccionado.dia}-${seleccionado.inicio}-${seleccionado.fin}-${seleccionado.estado}`}
               bloque={seleccionado}
@@ -82,4 +77,3 @@ export default function AdminEmpleado({ acciones }) {
     </>
   );
 }
-

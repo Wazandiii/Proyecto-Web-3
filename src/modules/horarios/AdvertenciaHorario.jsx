@@ -1,25 +1,21 @@
-// Ventana emergente (modal) de advertencia, por ejemplo "Este horario no está disponible".
-// Se cierra con la tecla Escape, con clic fuera de la ventana o con el botón "Entendido".
 import { useEffect, useRef } from 'react';
 
+// Ventana emergente de advertencia (Escape, clic fuera o "Entendido" la cierran).
 export default function AdvertenciaHorario({ advertencia, onCerrar }) {
   const boton = useRef(null);
 
-  // Cuando aparece la advertencia: pone el foco en el botón (para teclado) y escucha la tecla Escape.
   useEffect(() => {
     if (!advertencia) return undefined;
     boton.current?.focus();
     const alPulsar = (e) => { if (e.key === 'Escape') onCerrar(); };
     document.addEventListener('keydown', alPulsar);
-    // La función que devuelve useEffect limpia el listener al cerrar la ventana.
     return () => document.removeEventListener('keydown', alPulsar);
   }, [advertencia]); // eslint-disable-line react-hooks/exhaustive-deps
 
-  if (!advertencia) return null; // si no hay advertencia, no se dibuja nada
+  if (!advertencia) return null;
 
   return (
     <>
-      {/* Fondo oscuro detrás de la ventana. */}
       <div className="modal-backdrop fade show" />
       <div
         className="modal fade show d-block"
@@ -27,7 +23,7 @@ export default function AdvertenciaHorario({ advertencia, onCerrar }) {
         role="alertdialog"
         aria-modal="true"
         aria-labelledby="advertencia-titulo"
-        onClick={(e) => { if (e.target === e.currentTarget) onCerrar(); }} // clic en el fondo cierra
+        onClick={(e) => { if (e.target === e.currentTarget) onCerrar(); }}
       >
         <div className="modal-dialog modal-dialog-centered modal-sm">
           <div className="modal-content">
@@ -43,4 +39,3 @@ export default function AdvertenciaHorario({ advertencia, onCerrar }) {
     </>
   );
 }
-

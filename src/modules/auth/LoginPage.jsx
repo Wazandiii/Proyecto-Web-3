@@ -1,10 +1,8 @@
-// Pantalla de inicio de sesión. Pide nombre y contraseña, y muestra cuentas de prueba para rellenar rápido.
 import { useState } from 'react';
 import { Link, Navigate, useLocation } from 'react-router-dom';
 import { useAuth } from '../../context/AuthContext';
 import logo from '../../assets/Logo_Garden_inv.png';
 
-// Cuentas de demostración (botones "toca para rellenar").
 const PRUEBAS = [
   { rol: 'Administrador', usuario: 'Admin', clave: '123456' },
   { rol: 'Usuario', usuario: 'Juan', clave: '654321' },
@@ -12,18 +10,15 @@ const PRUEBAS = [
 
 export default function LoginPage() {
   const { usuario, iniciarSesion } = useAuth();
-  // Si venimos del registro, el nombre llega en `state` y se rellena solo.
   const { state } = useLocation();
   const [nombre, setNombre] = useState(state?.registrado ?? '');
   const [clave, setClave] = useState('');
-  const [ver, setVer] = useState(false);          // mostrar u ocultar la contraseña
+  const [ver, setVer] = useState(false);
   const [error, setError] = useState('');
   const [enviando, setEnviando] = useState(false);
 
-  // Si ya hay sesión, no tiene sentido mostrar el login: va directo a Horarios.
   if (usuario) return <Navigate to="/horarios" replace />;
 
-  // Envía el formulario. preventDefault evita que la página se recargue.
   const enviar = async (e) => {
     e.preventDefault();
     setEnviando(true);
@@ -50,7 +45,6 @@ export default function LoginPage() {
           )}
           {error && <div className="alert alert-danger py-2" role="alert">{error}</div>}
 
-          {/* Al escribir se borra el error anterior, para no confundir al usuario. */}
           <label htmlFor="nombre" className="form-label">Nombre</label>
           <input id="nombre" className="form-control mb-3" autoComplete="username" value={nombre} onChange={(e) => { setNombre(e.target.value); setError(''); }} />
 
@@ -62,7 +56,6 @@ export default function LoginPage() {
             </button>
           </div>
 
-          {/* El botón se desactiva si faltan datos o mientras se envía. */}
           <button type="submit" className="btn btn-primary w-100" disabled={!nombre.trim() || !clave || enviando}>{enviando ? 'Entrando…' : 'Iniciar sesión'}</button>
 
           <p className="text-center mt-3 mb-0 small">
@@ -83,4 +76,3 @@ export default function LoginPage() {
     </div>
   );
 }
-

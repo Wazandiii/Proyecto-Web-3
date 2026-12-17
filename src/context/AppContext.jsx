@@ -1,6 +1,3 @@
-// Contexto de la aplicación: reúne las acciones que cambian datos (solicitar, aceptar, borrar horarios,
-// cambiar colores, guardar parámetros...). Cada acción llama a la API y, al terminar, vuelve a cargar
-// los datos desde el servidor, así la pantalla siempre refleja lo que hay en MySQL.
 import { createContext, useContext, useMemo, useRef } from 'react';
 import { hayCruce } from '../utils/horarios';
 import { api } from '../services/api';
@@ -11,11 +8,9 @@ export const useApp = () => useContext(AppContext);
 
 export function AppProvider({ children }) {
   const { usuarios, avisos, setAvisos, parametros, setParametros, cargar, cerrarSesion, errorApi, setErrorApi } = useUsuarios();
-  // Guarda el temporizador de guardado de parámetros (para reiniciarlo si el usuario sigue escribiendo).
   const temporizador = useRef(null);
 
   // Participantes = usuarios que trabajan turnos (todos menos el administrador).
-  // useMemo: solo recalcula cuando cambia la lista de usuarios.
   const participantes = useMemo(() => usuarios.filter((u) => !u.esAdmin), [usuarios]);
   // Lista plana de todos los horarios, armada a partir del vector `horarios` de cada usuario.
   const bloques = useMemo(() => participantes.flatMap((u) => u.horarios), [participantes]);
@@ -29,8 +24,8 @@ export function AppProvider({ children }) {
       await cargar();
       return true;
     } catch (e) {
-      if (e.estado === 401) { cerrarSesion(); return false; }   // sesión vencida: fuera
-      setErrorApi(e.message);                                    // muestra el motivo del rechazo
+      if (e.estado === 401) { cerrarSesion(); return false; }
+      setErrorApi(e.message);
       try { await cargar(); } catch { /* sin conexión: se queda lo último que se vio */ }
       return false;
     }
@@ -40,10 +35,9 @@ export function AppProvider({ children }) {
     participantes, bloques, parametros, avisos, errorApi,
     cerrarError: () => setErrorApi(''),
 
-    // Participantes (solo administrador)
+    // Participantes
     eliminarParticipante: (id) => mutar(() => api.quitarUsuario(id)),
     cambiarColorParticipante: (id, color) => mutar(() => api.editarUsuario(id, { color })),
-    // Activa o desactiva a un empleado en la programación (invierte el valor actual).
     alternarParticipante: (id) => {
       const p = participantes.find((x) => x.id === id);
       return p ? mutar(() => api.editarUsuario(id, { incluido: !p.incluido })) : Promise.resolve(false);
@@ -55,7 +49,6 @@ export function AppProvider({ children }) {
     asignarBloque: ({ participanteId, ...rango }) => mutar(() => api.crearHorario({ usuarioId: participanteId, ...rango })),
     eliminarBloque: (id) => mutar(() => api.quitarHorario(id)),
     quitarBloqueAdmin: (id) => mutar(() => api.quitarHorario(id)),
-    // Acepta una solicitud en espera (si el bloque existe y está esperando).
     aceptarBloque: (id) => {
       const b = bloques.find((x) => x.id === id);
       return b?.estado === 'esperando' ? mutar(() => api.aceptarHorario(id)) : Promise.resolve(false);
@@ -71,18 +64,16 @@ export function AppProvider({ children }) {
       const b = bloques.find((x) => x.id === id);
       if (!b) return false;
       if (hayCruce(bloques, b.participanteId, nuevo.dia, nuevo.inicio, nuevo.fin, id)) return false;
-      if (nuevo.dia === b.dia && nuevo.inicio === b.inicio && nuevo.fin === b.fin) return true; // no hay cambio real
+      if (nuevo.dia === b.dia && nuevo.inicio === b.inicio && nuevo.fin === b.fin) return true;
       mutar(() => api.moverHorario(id, nuevo));
       return true;
     },
-    // Marca los avisos de un empleado como vistos: primero en pantalla (rápido) y luego en el servidor.
     marcarAvisosVistos: (participanteId) => {
       setAvisos((prev) => prev.map((a) => (a.participanteId === participanteId ? { ...a, visto: true } : a)));
       api.avisosVistos().catch(() => {});
     },
 
     // Parámetros: se ven al instante y se guardan en MySQL poco después de dejar de escribir.
-    // (Espera 400 ms desde la última tecla: "debounce". Evita una petición por cada letra.)
     actualizarParametros: (parcial) => {
       const nuevos = { ...parametros, ...parcial };
       setParametros(nuevos);
@@ -95,4 +86,3 @@ export function AppProvider({ children }) {
 
   return <AppContext.Provider value={value}>{children}</AppContext.Provider>;
 }
-

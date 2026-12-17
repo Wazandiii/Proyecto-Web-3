@@ -1,5 +1,3 @@
-// Formulario para escribir un horario a mano: día, hora de inicio y hora de fin.
-// `inicial` permite llenarlo con un valor que venga de otra parte (por ejemplo, una franja libre elegida).
 import { useState } from 'react';
 import { DIAS } from '../../data/mock';
 import { aMin } from '../../utils/tiempo';
@@ -10,7 +8,6 @@ export default function FormularioManual({ onAgregar, textoBoton = 'Solicitar ho
   const [fin, setFin] = useState(inicial?.fin ?? '10:00');
   const invalido = aMin(fin) <= aMin(inicio);
 
-  // Envía el horario (solo si las horas son válidas). El día se convierte a número.
   const enviar = (e) => {
     e.preventDefault();
     if (!invalido) onAgregar({ dia: Number(dia), inicio, fin });
@@ -37,4 +34,3 @@ export default function FormularioManual({ onAgregar, textoBoton = 'Solicitar ho
     </form>
   );
 }
-

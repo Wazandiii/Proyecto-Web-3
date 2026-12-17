@@ -1,10 +1,8 @@
-// Menú lateral: logo, enlaces según el rol, nombre de quien está conectado y botón para salir.
 import { NavLink } from 'react-router-dom';
 import { useAuth } from '../../context/AuthContext';
 import { useApp } from '../../context/AppContext';
 import logo from '../../assets/Logo_Garden_inv.png';
 
-// Enlaces del menú. `roles` indica quién los ve.
 const ENLACES = [
   { to: '/participantes', icono: 'bi-people', texto: 'Participantes', roles: ['admin'] },
   { to: '/horarios', icono: 'bi-calendar-week', texto: 'Horarios', roles: ['admin', 'usuario'] },
@@ -14,7 +12,6 @@ const ENLACES = [
 export default function Sidebar() {
   const { usuario, esAdmin, cerrarSesion } = useAuth();
   const { participantes } = useApp();
-  // Nombre a mostrar: "Administrador" o el nombre del empleado (si no se encuentra, el nombre de usuario).
   const nombre = esAdmin
     ? 'Administrador'
     : participantes.find((p) => p.id === usuario.participanteId)?.nombre ?? usuario.usuario;
@@ -29,7 +26,6 @@ export default function Sidebar() {
         </div>
       </div>
       <nav className="side-nav" aria-label="Módulos">
-        {/* Muestra solo los enlaces permitidos para el rol actual. NavLink marca el enlace activo. */}
         {ENLACES.filter((e) => e.roles.includes(usuario.rol)).map((e) => (
           <NavLink key={e.to} to={e.to} className={({ isActive }) => `side-link ${isActive ? 'active' : ''}`}>
             <i className={`bi ${e.icono}`} />
@@ -51,4 +47,3 @@ export default function Sidebar() {
     </aside>
   );
 }
-

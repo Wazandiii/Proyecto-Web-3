@@ -1,5 +1,3 @@
-// Contexto de sesión: una vista sencilla sobre UsuariosContext que dice quién está conectado
-// y si es administrador. Las pantallas usan useAuth() para esto.
 import { createContext, useContext } from 'react';
 import { useUsuarios } from './UsuariosContext';
 
@@ -10,7 +8,6 @@ export const useAuth = () => useContext(AuthContext);
 export function AuthProvider({ children }) {
   const { usuarios, sesionId, cargando, iniciarSesion, cerrarSesion, registrar } = useUsuarios();
 
-  // La persona conectada (o null si nadie ha iniciado sesión).
   const usuario = usuarios.find((u) => u.id === sesionId) ?? null;
 
   const value = {
@@ -26,4 +23,3 @@ export function AuthProvider({ children }) {
 
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;
 }
-

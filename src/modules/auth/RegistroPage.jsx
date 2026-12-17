@@ -1,25 +1,21 @@
-// Pantalla de registro de un empleado nuevo. Valida el formulario aquí y el servidor vuelve a validar.
 import { useState } from 'react';
 import { Link, Navigate, useNavigate } from 'react-router-dom';
 import { useAuth } from '../../context/AuthContext';
 import { limpiarTelefono, validarRegistro } from '../../models/validaciones';
 
-// Valores iniciales de cada campo del formulario.
 const VACIO = { telefono: '', correo: '', nombre: '', apellidoPaterno: '', apellidoMaterno: '', clave: '' };
 
 export default function RegistroPage() {
   const { usuario, registrarUsuario } = useAuth();
   const navigate = useNavigate();
-  const [v, setV] = useState(VACIO);              // valores de los campos
-  const [errores, setErrores] = useState({});     // mensaje de error por campo
+  const [v, setV] = useState(VACIO);
+  const [errores, setErrores] = useState({});
   const [ver, setVer] = useState(false);
   const [enviando, setEnviando] = useState(false);
   const [errorGeneral, setErrorGeneral] = useState('');
 
-  // Si ya hay sesión, no se puede registrar otra cuenta desde aquí.
   if (usuario) return <Navigate to="/horarios" replace />;
 
-  // Crea un manejador de cambios para un campo. Al escribir, borra su error.
   const cambiar = (campo) => (e) => {
     setV((prev) => ({ ...prev, [campo]: e.target.value }));
     setErrores((prev) => ({ ...prev, [campo]: undefined }));
@@ -31,7 +27,7 @@ export default function RegistroPage() {
     // Aquí solo se revisa el formato; que el nombre no esté repetido lo confirma el servidor.
     const err = validarRegistro(v, () => false);
     setErrores(err);
-    if (Object.keys(err).length) return; // hay errores de formato: no se envía
+    if (Object.keys(err).length) return;
 
     const nombre = v.nombre.trim();
     setEnviando(true);
@@ -45,16 +41,13 @@ export default function RegistroPage() {
     });
     setEnviando(false);
     if (!r.ok) {
-      // Errores por campo (por ejemplo, nombre repetido) o un error general.
       setErrores(r.errores);
       if (!Object.keys(r.errores).length) setErrorGeneral(r.error);
       return;
     }
-    // Registro correcto: se lleva al login y le pasa el nombre para rellenarlo.
     navigate('/login', { replace: true, state: { registrado: nombre } });
   };
 
-  // Genera un campo de texto con su etiqueta y su mensaje de error. Reutilizable para todos los campos simples.
   const campo = (id, etiqueta, props = {}) => (
     <div className="mb-3">
       <label htmlFor={id} className="form-label">{etiqueta}</label>
@@ -71,7 +64,6 @@ export default function RegistroPage() {
       </div>
 
       <div className="login-main">
-        {/* noValidate desactiva las validaciones automáticas del navegador; usamos las nuestras. */}
         <form className="login-form" onSubmit={enviar} noValidate>
           <h1 className="page-title">Crear cuenta</h1>
           {errorGeneral && <div className="alert alert-danger py-2" role="alert">{errorGeneral}</div>}
@@ -103,4 +95,3 @@ export default function RegistroPage() {
     </div>
   );
 }
-

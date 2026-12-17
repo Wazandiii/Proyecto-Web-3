@@ -1,5 +1,3 @@
-// Pestañas para cambiar de vista (por ejemplo "Libres", "Esperando", "Trabajando").
-// `contador` en cada vista muestra cuántos elementos tiene pendientes.
 export default function SelectorVistas({ vistas, activa, onCambiar }) {
   return (
     <div className="selector-vistas" role="tablist" aria-label="Vistas de horarios">
@@ -14,4 +12,3 @@ export default function SelectorVistas({ vistas, activa, onCambiar }) {
     </div>
   );
 }
-

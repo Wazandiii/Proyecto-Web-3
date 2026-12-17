@@ -1,5 +1,3 @@
-// Vista del administrador para VARIOS empleados a la vez: calendario combinado y resumen del grupo.
-// Para asignar horarios nuevos hay que ir a la vista "Un empleado".
 import { useState } from 'react';
 import SelectorPersonas from '../../../components/common/SelectorPersonas';
 import ResumenPersonas from '../../../components/common/ResumenPersonas';
@@ -10,15 +8,14 @@ import PanelBloque from '../PanelBloque';
 export default function AdminVarios({ acciones, irA }) {
   const app = useApp();
   const { participantes, bloques } = app;
-  const [ids, setIds] = useState(participantes.map((p) => p.id)); // por defecto, todos seleccionados
+  const [ids, setIds] = useState(participantes.map((p) => p.id));
   const [seleccionId, setSeleccionId] = useState(null);
 
   const elegidos = participantes.filter((p) => ids.includes(p.id));
-  const delGrupo = elegidos.flatMap((u) => u.horarios);            // todos los horarios del grupo
+  const delGrupo = elegidos.flatMap((u) => u.horarios);
   const seleccionado = delGrupo.find((b) => b.id === seleccionId);
   const dueno = seleccionado && participantes.find((p) => p.id === seleccionado.participanteId);
 
-  // Contadores de solicitudes en espera por persona.
   const contadores = {};
   bloques.filter((b) => b.estado === 'esperando').forEach((b) => { contadores[b.participanteId] = (contadores[b.participanteId] ?? 0) + 1; });
 
@@ -29,7 +26,6 @@ export default function AdminVarios({ acciones, irA }) {
       <div className="row g-4 mt-0">
         <div className="col-xl-8">
           <section className="panel panel-calendar">
-            {/* Sin onCrear: en esta vista no se pueden crear horarios; sí se pueden mover (onMover). */}
             <CalendarioHorario
               usuarios={elegidos}
               seleccionId={seleccionId}
@@ -61,4 +57,3 @@ export default function AdminVarios({ acciones, irA }) {
     </>
   );
 }
-

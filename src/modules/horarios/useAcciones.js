@@ -1,7 +1,3 @@
-// "Hook" con las acciones de horarios que comparten todas las vistas. Un hook es una función que usa
-// estado de React (useState) y puede ser reutilizada por varios componentes.
-// Antes de llamar al servidor, revisa las reglas en el navegador para dar un mensaje rápido.
-// El servidor vuelve a validar todo, así que esta revisión es solo para la experiencia del usuario.
 import { useState } from 'react';
 import { useApp } from '../../context/AppContext';
 import { useAuth } from '../../context/AuthContext';
@@ -13,32 +9,27 @@ import { aMin, textoDuracion } from '../../utils/tiempo';
 export default function useAcciones() {
   const app = useApp();
   const { esAdmin } = useAuth();
-  const [mensaje, setMensaje] = useState('');        // aviso sencillo (barra amarilla arriba)
-  const [advertencia, setAdvertencia] = useState(null); // ventana de advertencia con detalle
-  const [exito, setExito] = useState(null);          // ventana de "solicitud realizada"
-  // Franjas libres calculadas con los datos actuales.
+  const [mensaje, setMensaje] = useState('');
+  const [advertencia, setAdvertencia] = useState(null);
+  const [exito, setExito] = useState(null);
   const libres = calcularLibres(app.bloques, app.parametros);
 
-  // Muestra una advertencia con título y detalle. Siempre devuelve false (para usarlo como "return avisar(...)").
   const avisar = (texto, detalle) => {
     setExito(null);
     setAdvertencia({ texto, detalle });
     return false;
   };
 
-  // Intenta crear un horario para `participante` en `rango`. Devuelve true si se envió.
   const crear = (participante, rango) => {
     const duracion = aMin(rango.fin) - aMin(rango.inicio);
     const elegido = `Elegiste ${describir(rango)}.`;
 
     if (esAdmin) {
-      // El administrador solo revisa que no haya cruce con otro horario de la persona.
       if (hayCruce(app.bloques, participante.id, rango.dia, rango.inicio, rango.fin)) {
         setMensaje(`${describir(rango)} se cruza con otro horario de ${participante.nombre}.`);
         return false;
       }
     } else {
-      // El empleado tiene más reglas: no cruzar confirmados, no repetir solicitudes, y caer en una franja libre.
       if (cruceConEstado(app.bloques, participante.id, rango, 'trabajando')) {
         return avisar('Ya trabajas en este horario', `${elegido} Se cruza con un horario que ya tienes confirmado.`);
       }
@@ -61,7 +52,6 @@ export default function useAcciones() {
       return avisar(`Superarías el máximo de ${HORAS_MAX} h semanales`, `${elegido} Llevas ${textoDuracion(actual)} entre confirmados y solicitados; este agrega ${textoDuracion(duracion)}.`);
     }
 
-    // Todo bien: se envía. El administrador asigna (queda confirmado); el empleado solicita (queda en espera).
     setMensaje('');
     const datos = { participanteId: participante.id, ...rango };
     if (esAdmin) {
@@ -74,11 +64,9 @@ export default function useAcciones() {
     return true;
   };
 
-  // Mueve o estira un horario existente (arrastre en el calendario del administrador).
   const mover = (id, rango) => {
     const b = app.bloques.find((x) => x.id === id);
     if (b) {
-      // Revisa el máximo semanal sin contar el bloque que se está moviendo.
       const total = minutosSemana(app.bloques, b.participanteId, id) + aMin(rango.fin) - aMin(rango.inicio);
       if (total > HORAS_MAX * 60) {
         setMensaje(`Ese cambio dejaría a la persona con ${textoDuracion(total)} semanales; el máximo es ${HORAS_MAX} h.`);
@@ -90,7 +78,6 @@ export default function useAcciones() {
     return ok;
   };
 
-  // Quita un horario: el administrador lo borra; el empleado solo cancela su solicitud.
   const quitar = (id) => {
     if (esAdmin) app.quitarBloqueAdmin(id); else app.eliminarBloque(id);
   };
@@ -98,7 +85,5 @@ export default function useAcciones() {
   const cerrarAdvertencia = () => setAdvertencia(null);
   const cerrarExito = () => setExito(null);
 
-  // Todo lo que las vistas necesitan, en un solo objeto.
   return { mensaje, setMensaje, advertencia, cerrarAdvertencia, exito, cerrarExito, libres, crear, mover, quitar };
 }
-

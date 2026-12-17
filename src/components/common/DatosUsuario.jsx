@@ -1,11 +1,8 @@
-// Ficha de consulta para el administrador: muestra los datos de contacto de un empleado.
-// Nunca muestra la contraseña. Los teléfonos y correos son enlaces que abren la app correspondiente.
+// Ficha de consulta para el administrador. No muestra la contraseña.
 export default function DatosUsuario({ cuenta }) {
-  // Un participante puede no tener cuenta de acceso (caso raro, ej. si se creó solo por el administrador).
   if (!cuenta) return <p className="text-muted small mb-0">Este participante no tiene cuenta de acceso.</p>;
 
   const completo = [cuenta.nombre, cuenta.apellidoPaterno, cuenta.apellidoMaterno].filter(Boolean).join(' ');
-  // Lista de filas a mostrar. `enlace` convierte el dato en un link (tel: o mailto:) si tiene valor.
   const filas = [
     { clave: 'Nombre completo', valor: completo || cuenta.usuario },
     { clave: 'Usuario', valor: cuenta.usuario },
@@ -21,11 +18,9 @@ export default function DatosUsuario({ cuenta }) {
       {filas.map((f) => (
         <div key={f.clave}>
           <dt>{f.clave}</dt>
-          {/* Si el dato está vacío, se muestra "No registrado" en gris. */}
           <dd>{f.valor ? (f.enlace ? <a href={f.enlace}>{f.valor}</a> : f.valor) : <span className="text-muted">No registrado</span>}</dd>
         </div>
       ))}
     </dl>
   );
 }
-

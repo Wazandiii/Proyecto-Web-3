@@ -1,13 +1,11 @@
-// Aviso breve de confirmación (por ejemplo "Solicitud realizada con éxito").
-// Aparece arriba a la derecha y se cierra solo a los 4 segundos.
 import { useEffect } from 'react';
 
+// Aviso breve de confirmación (se oculta solo a los 4 segundos).
 export default function AvisoExito({ exito, onCerrar }) {
-  // Cada vez que llega un nuevo éxito, reinicia el temporizador de 4 segundos.
   useEffect(() => {
     if (!exito) return undefined;
     const t = setTimeout(onCerrar, 4000);
-    return () => clearTimeout(t); // si cambia antes, cancela el temporizador anterior
+    return () => clearTimeout(t);
   }, [exito]); // eslint-disable-line react-hooks/exhaustive-deps
 
   if (!exito) return null;
@@ -24,4 +22,3 @@ export default function AvisoExito({ exito, onCerrar }) {
     </div>
   );
 }
-

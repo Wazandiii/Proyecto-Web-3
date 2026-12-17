@@ -1,5 +1,3 @@
-// Panel que muestra cuántas horas lleva una persona en la semana, con una barra de progreso.
-// Indica si está por debajo del mínimo (16 h), dentro del rango, o al máximo (24 h).
 import { HORAS_MAX, HORAS_MIN, minutosDe } from '../../utils/horarios';
 import { textoDuracion } from '../../utils/tiempo';
 
@@ -10,7 +8,6 @@ export default function HorasSemana({ bloques, titulo = 'Tus horas de la semana'
   const total = confirmadas + solicitadas;
   const min = HORAS_MIN * 60;
   const max = HORAS_MAX * 60;
-  // Estado según el total: "bajo" (< mínimo), "lleno" (>= máximo) u "ok".
   const estado = total < min ? 'bajo' : total >= max ? 'lleno' : 'ok';
   const mensaje = {
     bajo: `Te faltan ${textoDuracion(min - total)} para llegar al mínimo de ${HORAS_MIN} h.`,
@@ -25,7 +22,6 @@ export default function HorasSemana({ bloques, titulo = 'Tus horas de la semana'
         <strong className="fs-4">{textoDuracion(total)}</strong>
         <small className="text-muted">mínimo {HORAS_MIN} h · máximo {HORAS_MAX} h</small>
       </div>
-      {/* Barra de progreso: el relleno llega hasta el total; la marca indica dónde está el mínimo. */}
       <div
         className="horas-barra"
         role="progressbar"
@@ -44,4 +40,3 @@ export default function HorasSemana({ bloques, titulo = 'Tus horas de la semana'
     </section>
   );
 }
-

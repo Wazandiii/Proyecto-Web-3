@@ -1,13 +1,10 @@
-// Pestaña "Importar PDF". Por ahora solo permite elegir el archivo: NO lee su contenido todavía.
-// La lectura del PDF queda pendiente de conectar con un servicio (se recibe el archivo en onImportar).
 import { useState } from 'react';
 
 // Solo interfaz. Conectar aquí el servicio que lee el PDF (recibe el File en onImportar).
 export default function ImportarPdf({ onImportar = () => {} }) {
-  const [archivo, setArchivo] = useState(null); // archivo elegido
-  const [listo, setListo] = useState(false);     // si ya se pulsó importar
+  const [archivo, setArchivo] = useState(null);
+  const [listo, setListo] = useState(false);
 
-  // Guarda el archivo elegido (el primero, si el usuario seleccionó varios o ninguno).
   const elegir = (e) => {
     setArchivo(e.target.files?.[0] ?? null);
     setListo(false);
@@ -20,7 +17,6 @@ export default function ImportarPdf({ onImportar = () => {} }) {
 
   return (
     <div>
-      {/* El <label> funciona como zona de clic; el input real está oculto. */}
       <label htmlFor="pdf" className="dropzone">
         <i className="bi bi-file-earmark-pdf" />
         <span className="fw-semibold">{archivo ? archivo.name : 'Elige un archivo PDF'}</span>
@@ -38,4 +34,3 @@ export default function ImportarPdf({ onImportar = () => {} }) {
     </div>
   );
 }
-

@@ -1,5 +1,3 @@
-// Recuadro con las novedades del administrador que el empleado todavía no ha leído.
-// No se dibuja si no hay avisos pendientes.
 export default function AvisosAdmin({ avisos, onEntendido }) {
   if (avisos.length === 0) return null;
   return (
@@ -15,4 +13,3 @@ export default function AvisosAdmin({ avisos, onEntendido }) {
     </div>
   );
 }
-
